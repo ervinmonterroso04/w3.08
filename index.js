@@ -26,9 +26,13 @@ const INVENTORY = [
  * @param {Item[]} items
  * @returns {number[]} ids of given items
  */
+
 function getIds(items) {
   // TODO
+  return items.map((item) => item.id);
 }
+
+console.log(getIds(INVENTORY));
 
 /**
  * @param {Item[]} items
@@ -36,7 +40,10 @@ function getIds(items) {
  */
 function getCategories(items) {
   // TODO
+  return items.map((item) => item.category);
 }
+
+console.log(getCategories(INVENTORY));
 
 /**
  * Vendors often use SKUs (Stock Keeping Units) to manage their inventory.
@@ -49,7 +56,10 @@ function getCategories(items) {
  */
 function getSkus(items) {
   // TODO
+  return items.map((item) => `${item.id}#${item.name}#${item.name.length}`);
 }
+
+console.log(getSkus(INVENTORY));
 
 /**
  * @param {Item[]} items
@@ -57,7 +67,11 @@ function getSkus(items) {
  */
 function getFruits(items) {
   // TODO
+
+  return items.filter((item) => item.category === "fruit");
 }
+
+console.log(getFruits(INVENTORY));
 
 /**
  * @param {Item[]} items
@@ -66,7 +80,10 @@ function getFruits(items) {
  */
 function getItemsByCategory(items, category) {
   // TODO
+  return items.filter((item) => item.category === item.category);
 }
+
+console.log(getItemsByCategory(INVENTORY));
 
 /**
  * An item is considered "cheap" if its price is $2.50 or less.
@@ -75,7 +92,10 @@ function getItemsByCategory(items, category) {
  */
 function getCheapItems(items) {
   // TODO
+  return items.filter((item) => item.price <= 2.5);
 }
+
+console.log(getCheapItems(INVENTORY));
 
 /**
  * @param {Item[]} items
@@ -83,7 +103,10 @@ function getCheapItems(items) {
  */
 function countItems(items) {
   // TODO
+  return items.reduce((total, item) => total + item.quantity, 0);
 }
+
+console.log(countItems(INVENTORY));
 
 /**
  * @param {Item[]} items
@@ -91,7 +114,10 @@ function countItems(items) {
  */
 function getTotalCost(items) {
   // TODO
+  return items.reduce((total, item) => total + item.price, 0);
 }
+
+console.log(getTotalCost(INVENTORY));
 
 /**
  * @param {Item[]} items
@@ -99,4 +125,10 @@ function getTotalCost(items) {
  */
 function getMostExpensiveItem(items) {
   // TODO
+
+  return items.reduce((highest, current) =>
+    current.price > highest.price ? current : highest,
+  );
 }
+
+console.log(getMostExpensiveItem(INVENTORY));
